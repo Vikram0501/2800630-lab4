@@ -25,9 +25,25 @@ async function searchCountry(countryName) {
     <p><strong>Region:</strong> ${country.region}</p>
     <img src="${country.flags.svg}" alt="${country.name.common} flag">`;
     // Fetch bordering countries
+    if (!country.borders || country.borders.length === 0){
+        bordering.innerHTML=`<p>No Bordering Countries</p>`;
+        return;
+    }
+    for (const code of country.borders){
+        const bordresponse = await fetch(`https://restcountries.com/v3.1/alpha/${code}`);
+        if (!bordresponse.ok){
+            continue;
+        }
+        const borddata = await bordresponse.json();
+        const bordcountry = borddata[0];
+        bordering.innerHTML +=`<p>${bordcountry.name.common}</p> 
+            <img src="${bordcountry.flags.svg}" alt="${bordcountry.name.common} flag" width = 90px>`;
+
+    }
         // Update bordering countries section
     } catch (error) {
         // Show error message
+        err.innerText = error;
     } finally {
         spinner.classList.add("hidden");// Hide loading spinner
     }
@@ -37,4 +53,10 @@ async function searchCountry(countryName) {
 document.getElementById('search-btn').addEventListener('click', () => {
     const country = document.getElementById('country-input').value;
     searchCountry(country);
+});
+document.getElementById('country-input').addEventListener('keydown', function(event){
+    if (event.key === 'Enter'){
+        const country = document.getElementById('country-input').value;
+        searchCountry(country);
+    }
 });
