@@ -23,7 +23,7 @@ async function searchCountry(countryName) {
     <p><strong>Capital:</strong> ${country.capital[0]}</p>
     <p><strong>Population:</strong> ${country.population.toLocaleString()}</p>
     <p><strong>Region:</strong> ${country.region}</p>
-    <img src="${country.flags.svg}" alt="${country.name.common} flag">`;
+    <img src="${country.flags.svg}" alt="${country.name.common} flag" width=50%>`;
     // Fetch bordering countries
     if (!country.borders || country.borders.length === 0){
         bordering.innerHTML=`<p>No Bordering Countries</p>`;
@@ -36,8 +36,8 @@ async function searchCountry(countryName) {
         }
         const borddata = await bordresponse.json();
         const bordcountry = borddata[0];
-        bordering.innerHTML +=`<p>${bordcountry.name.common}</p> 
-            <img src="${bordcountry.flags.svg}" alt="${bordcountry.name.common} flag" width = 90px>`;
+        bordering.innerHTML +=`<article class = "border-item"><p>${bordcountry.name.common}</p> 
+            <img src="${bordcountry.flags.svg}" alt="${bordcountry.name.common} flag" width = 90px></article>`;
 
     }
         // Update bordering countries section
