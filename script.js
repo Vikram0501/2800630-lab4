@@ -1,14 +1,35 @@
+const spinner = document.getElementById('loading-spinner');
+const inputbox = document.getElementById('country-input');
+const searchbtn = document.getElementById('search-btn');
+const countryinf = document.getElementById('country-info');
+const bordering = document.getElementById('bordering-countries');
+const err = document.getElementById('error-message');
+
+spinner.classList.add("hidden");
 async function searchCountry(countryName) {
     try {
-        // Show loading spinner
+        countryinf.innerHTML='';
+        bordering.innerHTML='';
+        err.innerHTML='';
+
+        spinner.classList.remove("hidden");// Show loading spinner
         // Fetch country data
+        const response = await fetch(`https://restcountries.com/v3.1/name/${countryName}`);
+        const data = await response.json();
+        const country = data[0];
         // Update DOM
-        // Fetch bordering countries
+        document.getElementById('country-info').innerHTML = `
+    <h2>${country.name.common}</h2>
+    <p><strong>Capital:</strong> ${country.capital[0]}</p>
+    <p><strong>Population:</strong> ${country.population.toLocaleString()}</p>
+    <p><strong>Region:</strong> ${country.region}</p>
+    <img src="${country.flags.svg}" alt="${country.name.common} flag">`;
+    // Fetch bordering countries
         // Update bordering countries section
     } catch (error) {
         // Show error message
     } finally {
-        // Hide loading spinner
+        spinner.classList.add("hidden");// Hide loading spinner
     }
 }
 

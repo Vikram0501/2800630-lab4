@@ -1,9 +1,31 @@
 .spinner {
     /* Your styling */
     animation: spin 1s linear infinite; /* Required */
+    height: 40px;
+    width: 40px;
+    border: 2px solid black;
+    border-top: 2px solid #000;
+    margin: 40px auto;
 }
 
 @keyframes spin {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
+}
+
+.country-card{
+    color: cornflowerblue;
+    text-align: center;
+}
+
+.border-grid{
+    color: peru;
+}
+
+.error{
+    color: red;
+}
+
+.hidden{
+    display: none;
 }
